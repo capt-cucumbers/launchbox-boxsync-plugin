@@ -1,0 +1,27 @@
+{
+  "bridge": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 58100,
+    "token": "",
+    "companions": []
+  },
+  "manifests": {
+    "windows_local": {
+      "manifest_name": "Windows - Local",
+      "manifest_path": "C:\\Path\\To\\GameBox\\data\\manifests\\local\\manifest.json",
+      "platform_id": "windows",
+      "platform_name": "Windows",
+      "source_id": "local",
+      "source_name": "Local"
+    },
+    "ms-dos_exodos": {
+      "manifest_name": "MS-DOS - eXoDOS",
+      "manifest_path": "C:\\Path\\To\\eXo\\manifests\\exodos.json",
+      "platform_id": "ms-dos",
+      "platform_name": "MS-DOS",
+      "source_id": "exodos",
+      "source_name": "eXoDOS"
+    }
+  }
+}

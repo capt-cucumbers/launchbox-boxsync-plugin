@@ -1,0 +1,46 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore tests/LaunchBoxBoxSyncPlugin.sln
+
+      - name: Build project
+        run: dotnet build tests/LaunchBoxBoxSyncPlugin.sln -c Release --no-restore
+
+      - name: Run tests
+        run: dotnet test tests/LaunchBoxBoxSyncPlugin.sln -c Release --no-restore
+
+      - name: Create Release Package (Zip)
+        shell: powershell
+        run: |
+          if (Test-Path "releases\BoxSync Plugin\config.json") {
+            Remove-Item "releases\BoxSync Plugin\config.json" -Force
+          }
+          Compress-Archive -Path "releases\BoxSync Plugin" -DestinationPath launchbox-boxsync-plugin.zip
+
+      - name: Create Release and Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: launchbox-boxsync-plugin.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
